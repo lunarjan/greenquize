@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧻 휴지 투척 심리 진단서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf6ec;
+  --card: #ffffff;
+  --green: #2d7a4f;
+  --green-dark: #1a4d2e;
+  --green-light: #e8f5e9;
+  --amber: #ff8f00;
+  --amber-light: #fff3e0;
+  --red: #e53935;
+  --red-light: #ffebee;
+  --blue: #1565c0;
+  --purple: #7b1fa2;
+  --text: #2c2c2c;
+  --text-mid: #666;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Floating napkins background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(255,143,0,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 80%, rgba(45,122,79,0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* === INTRO === */
+.intro {
+  text-align: center;
+  padding: 48px 24px 36px;
+  animation: dropIn 0.6s ease-out;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-icon {
+  font-size: 72px;
+  margin-bottom: 12px;
+  display: inline-block;
+  animation: wobble 2s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+.intro h1 {
+  font-family: 'Gaegu', cursive;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--green-dark);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.intro .stamp {
+  display: inline-block;
+  border: 3px solid var(--red);
+  color: var(--red);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 2px;
+  padding: 4px 16px;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+  margin-bottom: 16px;
+}
+
+.intro p {
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.8;
+  max-width: 420px;
+  margin: 0 auto 28px;
+}
+
+.btn-start {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: white;
+  border: none;
+  padding: 16px 48px;
+  border-radius: 60px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 16px rgba(45,122,79,0.3);
+}
+.btn-start:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 24px rgba(45,122,79,0.4);
+}
+.btn-start:active { transform: scale(0.97); }
+
+/* === PROGRESS === */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--amber));
+  border-radius: 8px;
+  transition: width 0.5s ease;
+}
+.q-counter {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-mid);
+  text-align: right;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+/* === QUESTION CARD === */
+.q-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.4s ease-out;
+  border: 2px solid transparent;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.q-card .q-emoji {
+  font-size: 44px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.q-card .q-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.q-card .q-text {
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  color: var(--green-dark);
+}
+
+.q-card .q-situation {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-mid);
+  border-left: 4px solid var(--amber);
+}
+
+/* Answer options */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px;
+  background: #fafafa;
+  border: 2px solid #e8e8e8;
+  border-radius: 14px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.opt-btn .opt-label {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--green-light);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s;
+}
+
+.opt-btn:hover {
+  border-color: var(--green);
+  background: var(--green-light);
+  transform: translateX(4px);
+}
+.opt-btn:hover .opt-label {
+  background: var(--green);
+  color: white;
+}
+
+.opt-btn:active {
+  transform: scale(0.98);
+}
+
+/* === RESULT === */
+.result-card {
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.result-header {
+  padding: 36px 28px 24px;
+  text-align: center;
+}
+
+.result-type-icon {
+  font-size: 64px;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.result-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--text-mid);
+  margin-bottom: 6px;
+}
+
+.result-type-name {
+  font-family: 'Gaegu', cursive;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.result-tagline {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.result-body {
+  padding: 0 28px 32px;
+}
+
+.result-section {
+  background: #f8f8f8;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.result-section h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.result-section p, .result-section li {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-mid);
+}
+
+.result-section ul {
+  list-style: none;
+  padding: 0;
+}
+.result-section ul li {
+  padding: 4px 0;
+  padding-left: 20px;
+  position: relative;
+}
+.result-section ul li::before {
+  content: '•';
+  position: absolute;
+  left: 4px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.result-meter {
+  margin: 16px 0;
+}
+.meter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.meter-label {
+  font-size: 12px;
+  font-weight: 600;
+  width: 80px;
+  flex-shrink: 0;
+}
+.meter-bar {
+  flex: 1;
+  height: 12px;
+  background: #e8e8e8;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 1s ease-out;
+}
+
+.result-prescription {
+  background: linear-gradient(135deg, var(--green-light), #c8e6c9);
+  border-radius: 16px;
+  padding: 22px;
+  border: 2px solid #a5d6a7;
+}
+.result-prescription h3 {
+  color: var(--green-dark);
+  margin-bottom: 10px;
+}
+.result-prescription p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--green-dark);
+}
+
+.btn-retry {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+  background: var(--green-dark);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-retry:hover { background: #0d3a1a; transform: translateY(-1px); }
+
+.footer-note {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 11px;
+  color: #bbb;
+  line-height: 1.8;
+}
+
+/* Hidden sections */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* Print */
+@media print {
+  body { background: white; }
+  .container { padding: 0; }
+  .btn-start, .btn-retry { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- INTRO SCREEN -->
+  <div class="screen active" id="screenIntro">
+    <div class="intro">
+      <div class="intro-icon">🧻</div>
+      <div class="stamp">극 비 진 단 서</div>
+      <h1>너의 휴지는<br>왜 화단에 있니?</h1>
+      <p>
+        밥 먹고 입 닦은 휴지, 쓰레기통까지 들고 가기 귀찮아서 슬쩍 던져본 적 있지 않나요?<br>
+        <strong>7가지 질문</strong>으로 당신의 숨겨진 투척 심리를 진단합니다.
+      </p>
+      <button class="btn-start" onclick="startQuiz()">심리 진단 시작하기 →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="screenQuiz">
+    <div class="q-counter" id="qCounter"></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="q-card" id="qCard"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="screen" id="screenResult">
+    <div class="result-card" id="resultCard"></div>
+    <button class="btn-retry" onclick="resetQuiz()">🔄 다시 진단받기</button>
+    <div class="footer-note">
+      🌱 속초고등학교 지역환경부 · 그린리더<br>
+      이 진단은 재미 목적이며, 우리 모두 깨끗한 학교를 만들어요!
+    </div>
+  </div>
+
+</div>
+
+<script>
+// =============================================
+// QUIZ DATA
+// =============================================
+const questions = [
+  {
+    emoji: '🍚',
+    situation: '점심을 맛있게 먹고 식생활관을 나서는 중. 입 주변에 뭔가 묻었다!',
+    text: '휴지로 입을 닦은 후, 당신의 다음 행동은?',
+    options: [
+      { text: '쓰레기통을 찾아 넣는다', type: 'saint', label: 'A' },
+      { text: '주머니에 일단 넣는다 (나중에 버림)', type: 'lazy', label: 'B' },
+      { text: '손에 들고 걷다가… 어? 없어졌네?', type: 'wind', label: 'C' },
+      { text: '화단에 슬쩍 놓는다 (자연 분해되겠지)', type: 'science', label: 'D' }
+    ]
+  },
+  {
+    emoji: '🗑️',
+    situation: '식생활관 앞 쓰레기통이 꽉 차서 뚜껑이 안 닫힌다.',
+    text: '이 상황에서 당신은?',
+    options: [
+      { text: '꾹꾹 눌러서라도 넣는다', type: 'saint', label: 'A' },
+      { text: '다른 쓰레기통을 찾아 10m쯤 더 걸어간다', type: 'saint', label: 'B' },
+      { text: '"이미 넘쳐나잖아" 하고 옆에 올려둔다', type: 'crowd', label: 'C' },
+      { text: '바닥에 놓되 "나중에 누가 치우겠지" 라고 생각한다', type: 'lazy', label: 'D' }
+    ]
+  },
+  {
+    emoji: '👀',
+    situation: '친구가 휴지를 화단에 슬쩍 버리는 걸 목격했다!',
+    text: '이때 당신의 반응은?',
+    options: [
+      { text: '"야! 주워!" 라고 바로 말한다', type: 'saint', label: 'A' },
+      { text: '속으로 "저러면 안 되는데…" 하지만 조용히 있는다', type: 'crowd', label: 'B' },
+      { text: '"오 나도~" 하고 같이 버린다', type: 'crowd', label: 'C' },
+      { text: '못 본 척한다 (나도 가끔 그러니까…)', type: 'lazy', label: 'D' }
+    ]
+  },
+  {
+    emoji: '🧠',
+    situation: '솔직하게 답해주세요.',
+    text: '휴지를 아무 데나 버릴 때 드는 생각은?',
+    options: [
+      { text: '"에이 휴지 하나쯤이야, 별거 아니지"', type: 'science', label: 'A' },
+      { text: '"다른 애들도 다 버리는데 뭐"', type: 'crowd', label: 'B' },
+      { text: '"쓰레기통이 너무 멀어… 귀찮아…"', type: 'lazy', label: 'C' },
+      { text: '사실 아무 생각 없이 무의식적으로 한다', type: 'wind', label: 'D' }
+    ]
+  },
+  {
+    emoji: '🌧️',
+    situation: '비 오는 날, 식생활관 앞 인도에 젖은 휴지들이 여기저기 널려 있다.',
+    text: '이 풍경을 보고 드는 감정은?',
+    options: [
+      { text: '"더럽다… 누가 좀 치워야 하는데"', type: 'lazy', label: 'A' },
+      { text: '"저거 하수구 막히면 어쩌지" 걱정이 된다', type: 'saint', label: 'B' },
+      { text: '"원래 비 오면 저렇지 뭐" 무덤덤하다', type: 'wind', label: 'C' },
+      { text: '"내가 버린 것도 있나…?" 약간 찔린다', type: 'crowd', label: 'D' }
+    ]
+  },
+  {
+    emoji: '📢',
+    situation: '선생님이 조회 때 "화단에 휴지 버리지 마세요"라고 말씀하셨다.',
+    text: '이 말을 듣고 당신은?',
+    options: [
+      { text: '"맞아, 조심해야지" 하고 실제로 행동을 바꾼다', type: 'saint', label: 'A' },
+      { text: '"알겠습니다~" 하고 3일 정도 조심하다 다시 원래대로', type: 'wind', label: 'B' },
+      { text: '"다른 애들한테 하는 말이겠지" 라고 생각한다', type: 'science', label: 'C' },
+      { text: '사실 조회 때 딴 생각 중이라 못 들었다', type: 'wind', label: 'D' }
+    ]
+  },
+  {
+    emoji: '✨',
+    situation: '마지막 질문입니다. 상상해 보세요.',
+    text: '만약 학교에 휴지 전용 슈퍼 쓰레기통이 5m 간격으로 있다면?',
+    options: [
+      { text: '당연히 거기에 버린다! 동선만 되면 OK', type: 'lazy', label: 'A' },
+      { text: '있어도 가끔은 귀찮을 것 같다 (솔직)', type: 'wind', label: 'B' },
+      { text: '쓰레기통이 문제가 아니라 습관이 문제인 것 같다', type: 'saint', label: 'C' },
+      { text: '쓰레기통 디자인이 예쁘면 버릴 것 같다', type: 'science', label: 'D' }
+    ]
+  }
+];
+
+const results = {
+  lazy: {
+    icon: '🦥',
+    name: '"3미터가 3킬로" 귀차니즘형',
+    color: '#ff8f00',
+    colorLight: '#fff3e0',
+    tagline: '쓰레기통까지의 거리가 체감상 마라톤인 당신',
+    psychology: '당신의 뇌는 <strong>"지금 이 순간의 편안함"</strong>을 최우선으로 처리합니다. 행동경제학에서 말하는 <strong>현재 편향(Present Bias)</strong>이 강한 유형이에요. "나중에 후회할 줄 알면서도 지금 편한 걸 선택"하는 심리가 작동하고 있어요.',
+    traits: [
+      '에너지 절약에 진심 (본인의 에너지만)',
+      '"5초만 더 걸으면 되는데"가 5시간처럼 느껴짐',
+      '실은 착한데 몸이 말을 안 듣는 타입'
+    ],
+    meters: { '귀차니즘 지수': 92, '환경 감수성': 45, '행동 전환 가능성': 78 },
+    prescription: '쓰레기통까지 걸어가는 동안 좋아하는 노래 한 소절을 흥얼거려 보세요. "3미터 = 3초 = 노래 한 마디"로 리프레이밍하면, 뇌가 귀찮음보다 보상을 먼저 처리합니다. 작은 불편함을 이겨내는 연습이 쌓이면, 다른 좋은 습관도 함께 따라옵니다!'
+  },
+  crowd: {
+    icon: '🐑',
+    name: '"다 같이 건너면 신호등 불필요" 동조형',
+    color: '#1565c0',
+    colorLight: '#e3f2fd',
+    tagline: '다들 버리니까 나도… 라는 논리의 달인',
+    psychology: '사회심리학의 <strong>동조 효과(Conformity)</strong>와 <strong>방관자 효과(Bystander Effect)</strong>가 동시에 작용하고 있어요. "나 하나쯤이야"라는 생각은 사실 주변 사람들의 행동에 무의식적으로 맞추고 있는 거예요. 누군가 먼저 줍기 시작하면, 가장 먼저 따라할 사람도 바로 당신!',
+    traits: [
+      '혼자 버릴 바엔 차라리 안 버리는 스타일',
+      '분위기에 민감하고 눈치가 빠름',
+      '좋은 분위기가 형성되면 가장 먼저 동참하는 잠재력'
+    ],
+    meters: { '동조 지수': 88, '환경 감수성': 55, '행동 전환 가능성': 85 },
+    prescription: '"나 하나가 바꾸면 달라질까?" → 네, 달라집니다! 심리학 연구에 따르면 한 명이 쓰레기를 줍기 시작하면 주변 사람의 행동 변화율이 40% 이상 올라갑니다. 당신이 그 "첫 번째 한 명"이 되어보면 어떨까요? 동조 효과를 역으로 이용해보세요!'
+  },
+  wind: {
+    icon: '💨',
+    name: '"어? 내가 그랬어?" 무의식형',
+    color: '#7b1fa2',
+    colorLight: '#f3e5f5',
+    tagline: '버린 기억조차 없는 천연 리터러(litterer)',
+    psychology: '인지심리학에서 말하는 <strong>자동화된 행동(Automaticity)</strong>이 작동하고 있어요. 밥 먹고→입 닦고→휴지 손에서 놓기, 이 과정이 하나의 <strong>습관 루프</strong>로 굳어진 거예요. 본인은 정말로 "버렸다"는 의식 없이 손에서 놓아버리는 것일 수 있습니다.',
+    traits: [
+      '진짜 본인이 버린 줄 모를 때가 있음',
+      '선생님 말씀도 3일 효과',
+      '의도가 나쁜 게 아니라 습관 회로가 문제'
+    ],
+    meters: { '무의식 지수': 95, '환경 감수성': 40, '행동 전환 가능성': 70 },
+    prescription: '습관을 바꾸려면 <strong>"끊기 신호"</strong>가 필요해요. 입을 닦은 직후, 휴지를 왼손으로 옮겨 쥐어보세요. 평소와 다른 손의 감각이 "어? 뭔가 다르다"는 의식을 깨웁니다. 의식이 깨어나는 그 순간, 쓰레기통을 찾게 됩니다. 21일만 해보세요!'
+  },
+  science: {
+    icon: '🧪',
+    name: '"어차피 분해되잖아" 셀프과학형',
+    color: '#e53935',
+    colorLight: '#ffebee',
+    tagline: '본인만의 논리로 무장한 합리화 마스터',
+    psychology: '<strong>인지 부조화 해소(Cognitive Dissonance Reduction)</strong>의 전형적 패턴이에요. "나쁜 행동을 한 나"와 "착한 나" 사이의 불편함을 줄이기 위해, 뇌가 자동으로 "사실 별 거 아니야"라는 논리를 만들어냅니다. 하지만 팩트 체크를 해보면 이야기가 달라져요…',
+    traits: [
+      '"휴지는 자연 분해된다"는 자체 과학 이론 보유',
+      '"하나쯤이야"의 수학적 착각 (400명 × 하나 = 400개)',
+      '논리적이라 정확한 정보를 알면 바뀔 가능성 높음'
+    ],
+    meters: { '합리화 지수': 90, '환경 감수성': 50, '행동 전환 가능성': 82 },
+    prescription: '팩트 체크 타임! 일반 휴지의 자연 분해 기간은 <strong>약 1~3개월</strong>. 하지만 젖은 휴지는 하수구를 막고, 미세 섬유는 토양을 오염시킵니다. 무엇보다 "나 하나쯤이야"가 모이면? 400명 × 매일 1장 = <strong>연간 약 7만 장</strong>. 이 숫자를 기억해주세요!'
+  },
+  saint: {
+    icon: '😇',
+    name: '"쓰레기통 파수꾼" 환경 수호형',
+    color: '#2d7a4f',
+    colorLight: '#e8f5e9',
+    tagline: '지구가 당신에게 빚지고 있습니다',
+    psychology: '높은 <strong>환경 정체성(Environmental Identity)</strong>과 <strong>자기 효능감(Self-efficacy)</strong>을 갖고 있어요. "내 행동이 변화를 만든다"는 믿음이 내면화된 당신은, 불편해도 올바른 선택을 하는 힘이 있습니다. 이런 사람이 집단에 한 명만 있어도 주변 행동이 바뀝니다!',
+    traits: [
+      '쓰레기통까지 걸어가는 여정이 전혀 귀찮지 않음',
+      '친구가 버리면 대신 주워주거나 한마디 하는 편',
+      '그린리더 잠재력 200%'
+    ],
+    meters: { '환경 수호 지수': 98, '환경 감수성': 95, '행동 전환 가능성': 100 },
+    prescription: '당신은 이미 잘하고 있어요! 🎉 한 걸음 더 나아가서, 주변 친구들에게 자연스럽게 영향을 줘보세요. "야, 쓰레기통 저기 있다~" 한마디가 큰 변화를 만듭니다. 그린리더 활동에 참여하면 당신의 영향력이 학교 전체로 퍼질 수 있어요!'
+  }
+};
+
+// =============================================
+// QUIZ ENGINE
+// =============================================
+let currentQ = 0;
+let scores = {};
+
+function startQuiz() {
+  currentQ = 0;
+  scores = { lazy: 0, crowd: 0, wind: 0, science: 0, saint: 0 };
+  showScreen('screenQuiz');
+  renderQuestion();
+}
+
+function resetQuiz() {
+  showScreen('screenIntro');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const total = questions.length;
+
+  document.getElementById('qCounter').textContent = `QUESTION ${currentQ + 1} / ${total}`;
+  document.getElementById('progressFill').style.width = `${((currentQ) / total) * 100}%`;
+
+  const card = document.getElementById('qCard');
+  card.style.animation = 'none';
+  card.offsetHeight; // trigger reflow
+  card.style.animation = 'slideUp 0.4s ease-out';
+
+  let optsHTML = q.options.map((o, i) => `
+    <button class="opt-btn" onclick="selectAnswer('${o.type}')">
+      <span class="opt-label">${o.label}</span>
+      <span>${o.text}</span>
+    </button>
+  `).join('');
+
+  card.innerHTML = `
+    <span class="q-emoji">${q.emoji}</span>
+    <div class="q-num">QUESTION ${currentQ + 1}</div>
+    ${q.situation ? `<div class="q-situation">💭 ${q.situation}</div>` : ''}
+    <div class="q-text">${q.text}</div>
+    <div class="options">${optsHTML}</div>
+  `;
+}
+
+function selectAnswer(type) {
+  scores[type] = (scores[type] || 0) + 1;
+  currentQ++;
+
+  if (currentQ < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  // Determine winner
+  let maxType = 'lazy';
+  let maxScore = 0;
+  for (const [type, score] of Object.entries(scores)) {
+    if (score > maxScore) {
+      maxScore = score;
+      maxType = type;
+    }
+  }
+
+  const r = results[maxType];
+  document.getElementById('progressFill').style.width = '100%';
+
+  // Build meters HTML
+  let metersHTML = '';
+  for (const [label, value] of Object.entries(r.meters)) {
+    let barColor = value > 80 ? r.color : (value > 50 ? '#ffc107' : '#bdbdbd');
+    metersHTML += `
+      <div class="meter-row">
+        <span class="meter-label">${label}</span>
+        <div class="meter-bar">
+          <div class="meter-fill" style="width:0%; background:${barColor};" data-target="${value}"></div>
+        </div>
+        <span class="meter-label" style="text-align:right; width:36px;">${value}%</span>
+      </div>`;
+  }
+
+  // Build traits
+  let traitsHTML = r.traits.map(t => `<li>${t}</li>`).join('');
+
+  document.getElementById('resultCard').innerHTML = `
+    <div class="result-header" style="background: ${r.colorLight};">
+      <div class="result-type-icon">${r.icon}</div>
+      <div class="result-label">당신의 투척 심리 유형</div>
+      <div class="result-type-name" style="color: ${r.color};">${r.name}</div>
+      <div class="result-tagline">${r.tagline}</div>
+    </div>
+    <div class="result-body">
+      <div class="result-section">
+        <h3>🧠 심리 분석</h3>
+        <p>${r.psychology}</p>
+      </div>
+      <div class="result-section">
+        <h3>📊 진단 지표</h3>
+        <div class="result-meter">${metersHTML}</div>
+      </div>
+      <div class="result-section">
+        <h3>🔍 이런 특징이 있어요</h3>
+        <ul>${traitsHTML}</ul>
+      </div>
+      <div class="result-prescription">
+        <h3>💊 그린리더 처방전</h3>
+        <p>${r.prescription}</p>
+      </div>
+    </div>
+  `;
+
+  showScreen('screenResult');
+
+  // Animate meters
+  setTimeout(() => {
+    document.querySelectorAll('.meter-fill').forEach(el => {
+      el.style.width = el.dataset.target + '%';
+    });
+  }, 300);
+}
+
+</script>
+
+</body>
+</html>
